@@ -1,5 +1,13 @@
-@tailwind base;
-@tailwind components;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-ecrDarkBlue: #18467D;
+  --color-ecrLightBlue: #5894CF;
+  --color-ecrCamel: #FFD028;
+  --color-ecrBlack: #121617;
+  --color-ecrWhite: #FFFFFF;
+}
 
 html,
 body {
@@ -21,13 +29,3 @@ a {
 .header {
   @apply bg-blue-800 p-4 flex items-center justify-between text-yellow-500 font-bold top-0;
 }
-
-/* .container {
-  @apply w-full mx-auto max-w-screen-2xl p-8 md:p-16 pt-24;
-} */
-
-/* .container1 {
-  @apply  pt-24 md:px-10;
-} */
-
-@tailwind utilities;

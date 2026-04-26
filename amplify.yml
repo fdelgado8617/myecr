@@ -3,6 +3,8 @@ frontend:
   phases:
     preBuild:
       commands:
+        - nvm install
+        - nvm use
         - npm ci
     build:
       commands:
@@ -12,6 +14,10 @@ frontend:
         - echo "AZURE_AD_CLIENT_SECRET=$AZURE_AD_CLIENT_SECRET" >> .env
         - echo "AZURE_AD_CLIENT_ID=$AZURE_AD_CLIENT_ID" >> .env
         - echo "NEXTAUTH_URL=$NEXTAUTH_URL" >> .env
+        - echo "S3_BUCKET_NAME=$S3_BUCKET_NAME" >> .env
+        - echo "S3_REGION=$S3_REGION" >> .env
+        - echo "ADMIN_USERNAME=$ADMIN_USERNAME" >> .env
+        - echo "ADMIN_PASSWORD=$ADMIN_PASSWORD" >> .env
   artifacts:
     baseDirectory: .next
     files:

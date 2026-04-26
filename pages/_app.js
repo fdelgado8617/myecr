@@ -2,6 +2,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
 import Navbar from '../components/Navbar'
+import DevLoginBanner from '../components/DevLoginBanner'
 // import React, { useState } from 'react';
 import '../styles/globals.css'
 import { useState, useEffect } from 'react';
@@ -45,6 +46,8 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }) {
         <NextNProgress color="#FFD028" />
         <Meta />
         <div className='min-h-screen flex flex-col overflow-hidden'>
+          {/* Dev-only mock auth banner — never shown in production */}
+          {process.env.NODE_ENV === 'development' && <DevLoginBanner />}
           {/* <Header setShowRoleSelector={setShowRoleSelector} role={role} setRole={setRole} setSearch={setSearch}/> */}
           {/* <Nav /> */}
           <Navbar setShowRoleSelector={setShowRoleSelector} role={role} setRole={setRole} setSearch={setSearch} compactmode={compactmode} setCompactmode={setCompactmode} />

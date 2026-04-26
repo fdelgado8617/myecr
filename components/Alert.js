@@ -32,7 +32,11 @@ export default function Alert({ Alert_Title, Alert_Body, Alert_MD, Alert_Date })
                         <p className="font-bold">{Alert_Title}</p>
                         <p className="">{Alert_Body}</p>
                         {/* Markdown */}
-                        <ReactMarkdown linkTarget="_blank">{Alert_MD}</ReactMarkdown>
+                        <ReactMarkdown
+                          components={{
+                            a: ({href, children}) => <a href={href} target="_blank" rel="noreferrer">{children}</a>
+                          }}
+                        >{Alert_MD}</ReactMarkdown>
                     </div>
                     <p className="text-sm ml-auto md:ml-2 mt-auto text-right">{Alert_Date}</p>
                 </div>

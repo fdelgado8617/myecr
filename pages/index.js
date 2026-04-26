@@ -103,15 +103,11 @@ export default function Home({ roles, categories, cards, showRoleSelector, setSh
 
 // Data
 export async function getStaticProps() {
-  const { roles, categories, alerts, cards } = await import('../db.json');
-
+  const { readDb } = await import('../lib/db');
+  const { roles, categories, alerts, cards } = await readDb();
 
   return {
-    props: {
-      roles,
-      categories,
-      alerts,
-      cards
-    }
+    props: { roles, categories, alerts, cards },
+    revalidate: 30,
   }
 }

@@ -1,6 +1,6 @@
-import { Fragment, useEffect } from 'react'
-import { Disclosure, Menu, Transition } from '@headlessui/react'
-import { BellIcon, MenuIcon, XIcon, ViewGridIcon, TableIcon } from '@heroicons/react/outline'
+import { useEffect } from 'react'
+import { Disclosure } from '@headlessui/react'
+import { Bars3Icon, XMarkIcon, Squares2X2Icon, TableCellsIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link';
 import { useRouter } from "next/router";
 import Search from './Search';
@@ -42,9 +42,9 @@ export default function Navbar({ setShowRoleSelector, role, setRole, setSearch, 
                 <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                   <span className="sr-only">Open main menu</span>
                   {open ? (
-                    <XIcon className="block h-6 w-6" aria-hidden="true" />
+                    <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
                   ) : (
-                    <MenuIcon className="block h-6 w-6" aria-hidden="true" />
+                    <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
                   )}
                 </Disclosure.Button>
               </div>
@@ -90,8 +90,8 @@ export default function Navbar({ setShowRoleSelector, role, setRole, setSearch, 
                 role[0] && onIndexPage && ((role[2] && session) || !role[2]) &&
                 <div className='sm:flex sm:flex-col hidden'>
                     <p className='text-white px-3 pt-2 rounded-md text-sm font-medium mx-auto'>View</p>
-                    {compactmode && <button className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-1 rounded-md text-sm font-medium" onClick={() => { localStorage.setItem('compactmode', false); setCompactmode(false); }}><ViewGridIcon className="mx-auto block h-5 w-5" aria-hidden="true" /></button>}
-                    {!compactmode && <button className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-1 rounded-md text-sm font-medium" onClick={() => { localStorage.setItem('compactmode', true); setCompactmode(true); }}><TableIcon className="mx-auto block h-5 w-5" aria-hidden="true" /></button>}
+                    {compactmode && <button className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-1 rounded-md text-sm font-medium" onClick={() => { localStorage.setItem('compactmode', false); setCompactmode(false); }}><Squares2X2Icon className="mx-auto block h-5 w-5" aria-hidden="true" /></button>}
+                    {!compactmode && <button className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-1 rounded-md text-sm font-medium" onClick={() => { localStorage.setItem('compactmode', true); setCompactmode(true); }}><TableCellsIcon className="mx-auto block h-5 w-5" aria-hidden="true" /></button>}
                 </div>
               }
               {
